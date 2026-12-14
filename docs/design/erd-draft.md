@@ -1,6 +1,13 @@
 # ERD Draft
 
-Status: owner draft, under review (2026-12-14)
+Status: owner decisions applied, under review (2026-12-14)
+
+## Decisions
+
+- Scope is dramas and movies only; books are out.
+- Watch-together flag, rating, and memo are not in the MVP.
+- No separate search keyword: the Japanese title is the search keyword.
+- Dubbed versions are not tracked separately; if needed, note it in the title.
 
 ```mermaid
 erDiagram
@@ -12,36 +19,42 @@ erDiagram
     PLATFORM ||--o{ WORK_PLATFORM : has
 
     WORK {
-        int id PK
+        bigint id PK
+        string work_type "DRAMA or MOVIE"
         string title_ko
         string title_ja
-        string watch_status
+        string watch_status "WANT, WATCHING, DONE"
     }
     GENRE {
-        int id PK
-        string name
+        bigint id PK
+        string name UK
     }
     ACTOR {
-        int id PK
+        bigint id PK
         string name
     }
     PLATFORM {
-        int id PK
-        string name
+        bigint id PK
+        string name UK
+    }
+    WORK_GENRE {
+        bigint work_id PK, FK
+        bigint genre_id PK, FK
+    }
+    WORK_ACTOR {
+        bigint work_id PK, FK
+        bigint actor_id PK, FK
     }
     WORK_PLATFORM {
-        int work_id FK
-        int platform_id FK
-        boolean sub_ko
-        boolean sub_ja
+        bigint work_id PK, FK
+        bigint platform_id PK, FK
+        boolean sub_ko "nullable: null means unknown"
+        boolean sub_ja "nullable: null means unknown"
     }
 ```
 
 ## Open questions
 
-- Book/video type, watch-together flag, rating, memo, and dates
-- Platform-specific search keyword and availability check date
-- Subtitle/dub meaning and unknown vs. unavailable
-- Composite primary keys and unique names
-- WORK_GENRE and WORK_ACTOR column definitions
-- Whether genre/actor input is worth it for the MVP
+- Are genre/actor worth the input effort in the MVP, or phase 2?
+- Actor name in Korean, Japanese, or both?
+- Title uniqueness: can the same title exist as both a drama and a movie?
