@@ -8,6 +8,7 @@ Status: owner decisions applied, under review (2026-12-14)
 - Watch-together flag, rating, and memo are not in the MVP.
 - No separate search keyword: the Japanese title is the search keyword.
 - Dubbed versions are not tracked separately; if needed, note it in the title.
+- Genre and actor are both in the MVP.
 
 ```mermaid
 erDiagram
@@ -55,6 +56,5 @@ erDiagram
 
 ## Open questions
 
-- Are genre/actor worth the input effort in the MVP, or phase 2?
 - Actor name in Korean, Japanese, or both?
 - Title uniqueness: can the same title exist as both a drama and a movie?
