@@ -1,6 +1,6 @@
 # ERD Draft
 
-Status: owner decisions applied, under review (2026-12-14)
+Status: decisions confirmed (2026-12-15)
 
 ## Decisions
 
@@ -9,6 +9,8 @@ Status: owner decisions applied, under review (2026-12-14)
 - No separate search keyword: the Japanese title is the search keyword.
 - Dubbed versions are not tracked separately; if needed, note it in the title.
 - Genre and actor are both in the MVP.
+- Actor names are stored in both Korean and Japanese; either one alone is enough to save.
+- Duplicate titles are allowed (remakes and same-name works); the app will warn on likely duplicates instead of the DB blocking them.
 
 ```mermaid
 erDiagram
@@ -32,7 +34,8 @@ erDiagram
     }
     ACTOR {
         bigint id PK
-        string name
+        string name_ko "nullable"
+        string name_ja "nullable"
     }
     PLATFORM {
         bigint id PK
@@ -53,8 +56,3 @@ erDiagram
         boolean sub_ja "nullable: null means unknown"
     }
 ```
-
-## Open questions
-
-- Actor name in Korean, Japanese, or both?
-- Title uniqueness: can the same title exist as both a drama and a movie?
